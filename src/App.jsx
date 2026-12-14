@@ -11,3 +11,4 @@ function App() {
 }
 
 export default App
+const unused = 1
