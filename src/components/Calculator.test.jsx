@@ -35,6 +35,18 @@ describe('<Calculator />', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Результат: 20')
   })
 
+  it('підносить до степеня після вибору операції', async () => {
+    const user = userEvent.setup()
+    render(<Calculator />)
+
+    await user.type(screen.getByLabelText('Перше число'), '2')
+    await user.selectOptions(screen.getByLabelText('Операція'), 'power')
+    await user.type(screen.getByLabelText('Друге число'), '5')
+    await user.click(screen.getByRole('button', { name: 'Обчислити' }))
+
+    expect(screen.getByRole('status')).toHaveTextContent('Результат: 32')
+  })
+
   it('показує помилку при діленні на нуль', async () => {
     const user = userEvent.setup()
     render(<Calculator />)

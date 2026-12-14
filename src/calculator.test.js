@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { add, subtract, multiply, divide, calculate } from './calculator.js'
+import { add, subtract, multiply, divide, power, calculate } from './calculator.js'
 
 describe('calculator', () => {
   it('додає два додатних числа', () => {
@@ -22,8 +22,16 @@ describe('calculator', () => {
     expect(() => divide(10, 0)).toThrow('нуль')
   })
 
+  it('підносить число до степеня', () => {
+    expect(power(2, 3)).toBe(8)
+  })
+
+  it('число в нульовому степені дає одиницю', () => {
+    expect(power(5, 0)).toBe(1)
+  })
+
   it('невідома операція кидає помилку', () => {
-    expect(() => calculate('power', 2, 3)).toThrow('power')
+    expect(() => calculate('modulo', 2, 3)).toThrow('modulo')
   })
 
   it.each([
@@ -31,6 +39,7 @@ describe('calculator', () => {
     ['subtract', 10, 4, 6],
     ['multiply', 3, -2, -6],
     ['divide', 9, 3, 3],
+    ['power', 2, 10, 1024],
   ])("calculate('%s', %d, %d) = %d", (op, a, b, expected) => {
     expect(calculate(op, a, b)).toBe(expected)
   })
