@@ -39,6 +39,7 @@ export default function Calculator() {
           <option value="subtract">− відняти</option>
           <option value="multiply">× помножити</option>
           <option value="divide">÷ поділити</option>
+          <option value="power">^ піднести до степеня</option>
         </select>
       </label>
 
