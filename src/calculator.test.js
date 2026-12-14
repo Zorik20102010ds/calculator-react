@@ -31,7 +31,7 @@ describe('calculator', () => {
   })
 
   it('невідома операція кидає помилку', () => {
-    expect(() => calculate('power', 2, 3)).toThrow('power')
+    expect(() => calculate('modulo', 2, 3)).toThrow('modulo')
   })
 
   it.each([
